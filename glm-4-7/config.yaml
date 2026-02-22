@@ -1,0 +1,74 @@
+openrouter:
+  api_key: "your-openrouter-api-key-here"
+  model: "openai/gpt-4-turbo"
+  base_url: "https://openrouter.ai/api/v1"
+  max_retries: 3
+  timeout: 30
+
+otodom:
+  base_url: "https://www.otodom.pl"
+  search_filters:
+    location: "Warszawa"
+    property_types: ["dzialka", "dom"]
+    min_area: 500
+    max_price: 2000000
+    has_building: true
+    distance_from_city: 50
+  pagination:
+    max_pages: 5
+    results_per_page: 36
+    delay_between_pages: 2
+  detail_page:
+    delay_between_offers: 1
+    timeout: 30
+
+selenium:
+  headless: true
+  remote_debugging_port: 9222
+  webdriver: "chrome"
+  timeout: 30
+  implicit_wait: 10
+  window_size: "1920,1080"
+  user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+
+storage:
+  results_dir: "results"
+  processed_ids_file: "processed_ids.json"
+  max_folder_name_length: 100
+
+downloader:
+  timeout: 30
+  max_retries: 3
+  delay_between_downloads: 0.5
+  image_formats: [".jpg", ".jpeg", ".png", ".webp"]
+
+logging:
+  level: "INFO"
+  file: "otodom_scraper.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+
+llm_ranking:
+  scoring_prompt: |
+    You are helping me find a property in Poland for a workshop (metallurgy/car/mechanics).
+    
+    Please rate this offer on a scale of 0-10 based on the following criteria:
+    
+    1. Land Size (30%): Is the land large enough for a workshop? (minimum 500m² preferred, larger is better)
+    2. Existing Buildings (25%): Does it have existing buildings (barn, workshop, garage) that could be converted?
+    3. Location (20%): Distance from Warsaw city center and transportation options
+    4. Price/Value Ratio (15%): Is the price reasonable given the size and condition?
+    5. Building Condition (10%): If buildings exist, are they in usable condition?
+    
+    Return your response as JSON in this format:
+    {
+      "score": 0-10,
+      "reasoning": "Brief explanation of the score",
+      "key_points": ["point1", "point2", "point3"],
+      "land_suitable": true/false,
+      "buildings_present": true/false,
+      "transportation_good": true/false
+    }
+    
+    Offer details:
+    {offer_data}

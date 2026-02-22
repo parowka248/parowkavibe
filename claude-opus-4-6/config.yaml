@@ -1,0 +1,105 @@
+# =============================================================================
+# Otodom Property Search Configuration
+# =============================================================================
+# Edit this file to customize your search parameters, LLM settings, and more.
+# You can also override openrouter_api_key via the OPENROUTER_API_KEY env var.
+
+# -----------------------------------------------------------------------------
+# Search definitions
+# -----------------------------------------------------------------------------
+# Each entry runs as a separate search. You can add/remove/modify entries.
+# Supported types: dzialka (plot/land), dom (house), mieszkanie (apartment)
+# Location follows otodom path convention: voivodeship/county/commune/city
+# distance_radius is in kilometers (0 = exact location only)
+# extra_params: any additional otodom query parameters as key-value pairs
+searches:
+  - type: "dzialka"
+    location: "mazowieckie/warszawa/warszawa/warszawa"
+    distance_radius: 50
+    price_min: null
+    price_max: 500000
+    area_min: null
+    area_max: null
+    extra_params: {}
+
+  - type: "dom"
+    location: "mazowieckie/warszawa/warszawa/warszawa"
+    distance_radius: 50
+    price_min: null
+    price_max: 500000
+    area_min: null
+    area_max: null
+    extra_params: {}
+
+# -----------------------------------------------------------------------------
+# Pagination
+# -----------------------------------------------------------------------------
+# How many pages of results to process per search (36 results per page)
+pages_per_search: 2
+
+# -----------------------------------------------------------------------------
+# Browser / Selenium
+# -----------------------------------------------------------------------------
+# Remote debugging port allows you to connect from your machine via
+# chrome://inspect -> Configure -> <vps_ip>:9222
+chrome_remote_debug_port: 9222
+headless: true
+
+# Extra Chrome arguments (advanced)
+# chrome_extra_args:
+#   - "--proxy-server=socks5://127.0.0.1:1080"
+
+# -----------------------------------------------------------------------------
+# LLM Configuration (OpenRouter)
+# -----------------------------------------------------------------------------
+# API key: set here or via OPENROUTER_API_KEY environment variable
+# The env var takes precedence over this config value.
+openrouter_api_key: ""
+
+# Model to use for scoring. Any OpenRouter-compatible model works.
+# Examples:
+#   - anthropic/claude-sonnet-4  (good balance of quality and cost)
+#   - google/gemini-2.0-flash-001          (fast and cheap)
+#   - openai/gpt-4o-mini                   (fast and cheap)
+#   - anthropic/claude-opus-4              (highest quality, most expensive)
+openrouter_model: "anthropic/claude-sonnet-4"
+
+# -----------------------------------------------------------------------------
+# Scoring criteria description (sent to LLM)
+# -----------------------------------------------------------------------------
+# Edit this to change what the LLM optimizes for when scoring listings.
+scoring_criteria: |
+  I'm looking for property near Warsaw (I work in city center but don't commute
+  every week). My main criteria:
+
+  1. WORKSHOP POTENTIAL: I need enough space for a workshop (metallurgy, car
+     mechanics, etc). An old barn, large garage, or outbuilding would be ideal.
+     A large plot where I could build one also works.
+
+  2. LAND SIZE: Bigger is better. I want room for the workshop plus some
+     outdoor workspace. Minimum ~1000m² is preferred.
+
+  3. TRANSPORT ACCESS: Not critical since I don't commute daily, but having
+     train/bus access to Warsaw center is a plus. Being near a major road
+     also helps for transporting materials.
+
+  4. PRICE VALUE: Good value for money matters. I'm budget-conscious but
+     willing to pay more for the right property.
+
+  5. EXISTING BUILDINGS: Properties with existing buildings (especially ones
+     that could serve as a workshop) are preferred. Even a rundown barn or
+     garage adds value. Empty plots are okay but score lower here.
+
+# -----------------------------------------------------------------------------
+# Output
+# -----------------------------------------------------------------------------
+results_dir: "./results"
+
+# -----------------------------------------------------------------------------
+# Rate limiting
+# -----------------------------------------------------------------------------
+# Delay between visiting detail pages (seconds) to avoid being blocked
+page_delay_seconds: 2
+
+# Delay between search page navigations
+search_delay_seconds: 3

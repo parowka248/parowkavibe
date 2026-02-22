@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.DS_Store
+results/
+processed_ids.json
+venv/
+*.log
+config/
+*.yaml
+!search_config.yaml
+!.env.example

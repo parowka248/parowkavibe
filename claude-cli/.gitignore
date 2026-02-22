@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# results/
+processed-offers.json
+.env
+.chrome-profile*/
+todo-listings/
+last-search.json

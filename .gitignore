@@ -1,0 +1,17 @@
+.env
+node_modules/
+#sessions/
+logs/
+#sessions/**/.git
+venv
+.ruff_cache
+__pycache__
+#sessions/choppers-claude-opus-4-6-2026-02-22-1/
+.chrome-profile
+todo-listings
+debug
+dist
+logs
+old
+results
+.claude

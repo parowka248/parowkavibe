@@ -1,0 +1,13 @@
+{
+  "openrouter_api_key": "YOUR_OPENROUTER_API_KEY",
+  "llm_model": "anthropic/claude-3.5-sonnet",
+  "search_urls": [
+    "https://www.otodom.pl/pl/wyniki/sprzedaz/dzialka/mazowieckie/warszawa"
+  ],
+  "selenium": {
+    "headless": true,
+    "remote_debugging_port": 9222
+  },
+  "evaluation_criteria": "Szukam działki z zabudowaniami (stodoła, budynki gospodarcze) lub dużą ilością miejsca, gdzie mógłbym urządzić warsztat (metalurgia, mechanika pojazdowa). Ważne, aby był dojazd do centrum Warszawy. Odległość nie jest krytyczna, ale im lepszy dojazd komunikacją lub autem, tym lepiej.",
+  "max_pages": 3
+}

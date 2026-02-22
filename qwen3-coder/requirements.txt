@@ -1,0 +1,7 @@
+selenium==4.41.0
+requests==2.31.0
+openai==2.21.0
+python-dotenv==1.0.1
+pillow==10.2.0
+trio==0.25.0
+trio-websocket==0.11.1

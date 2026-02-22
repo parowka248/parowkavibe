@@ -1,0 +1,21 @@
+{
+  "name": "westcoastchoppers",
+  "version": "1.0.0",
+  "description": "Otodom property scraper for finding workshop-suitable properties near Warsaw",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "npx ts-node src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "selenium-webdriver": "^4.27.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/selenium-webdriver": "^4.1.28",
+    "typescript": "^5.7.0",
+    "ts-node": "^10.9.2"
+  }
+}
